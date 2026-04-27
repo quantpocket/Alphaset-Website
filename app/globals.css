@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "@fontsource/roboto-mono/400.css";
+@import "@fontsource/roboto-mono/500.css";
+@import "@fontsource/roboto-mono/600.css";
+@import "@fontsource/roboto-mono/700.css";
+
+/* ============================================================
+   AlphaSet Design System — LayerZero-Tiffany
+   Dark mode ONLY. Roboto Mono everything.
+   ============================================================ */
+
+@theme {
+  /* Color tokens */
+  --color-bg:               #0A0A0A;
+  --color-surface:          #141414;
+  --color-surface-elevated: #1A1A1A;
+  --color-border:           #2A2A2A;
+  --color-accent:           #81D8D0;
+  --color-text-primary:     #81D8D0;
+  --color-text-secondary:   #666666;
+  --color-text-tertiary:    #444444;
+  --color-success:          #00D084;
+  --color-warning:          #F5A623;
+  --color-error:            #FF4D6A;
+
+  /* Font */
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-sans: "Roboto Mono", ui-monospace, monospace;
+
+  /* Animation timings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Global reset & base styles
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #81D8D0;
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  min-height: 100dvh;
+}
+
+/* Roboto Mono everywhere — no exceptions */
+* {
+  font-family: "Roboto Mono", ui-monospace, monospace !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444444;
+}
+
+/* Selection */
+::selection {
+  background: rgba(129, 216, 208, 0.2);
+  color: #81D8D0;
+}
+
+/* Focus ring — accessible */
+:focus-visible {
+  outline: 2px solid #81D8D0;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Utility animations
+   ============================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes floatGrid {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.03; }
+  50%       { opacity: 0.06; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ============================================================
+   Performance chart line animation
+   ============================================================ */
+
+.recharts-line-curve {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1.2s var(--ease-out-expo) forwards;
+}
+
+/* ============================================================
+   Prose / long-form content
+   ============================================================ */
+
+.prose-alphaset p {
+  color: #666666;
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+.prose-alphaset strong {
+  color: #81D8D0;
+  font-weight: 600;
+}
+
+/* ============================================================
+   Noise texture overlay (subtle grain for depth)
+   ============================================================ */
+
+.noise-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   Section alternation helpers
+   ============================================================ */
+
+.section-base     { background-color: #0A0A0A; }
+.section-surface  { background-color: #141414; }
